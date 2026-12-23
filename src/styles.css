@@ -3302,7 +3302,6 @@ html.modal-open {
   }
 
   .tab-label {
-    overflow-wrap: anywhere;
     font-size: 8px;
   }
 }
