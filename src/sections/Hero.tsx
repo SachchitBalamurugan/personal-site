@@ -12,10 +12,12 @@ interface Bubble {
 }
 
 const BUBBLES: Bubble[] = [
-  { initial: 'F', tone: 'lilac', name: 'FschoolAI', line: '130K+ users' },
+  { initial: 'F', tone: 'lilac', name: 'FschoolAI', line: '600+ beta testers' },
   { initial: 'Y', tone: 'clay', name: 'Y Combinator', line: '1st at Haunted Hacks' },
   { initial: 'F', tone: 'slate', name: 'Forbes', line: 'wrote about my cancer research' },
   { initial: 'D', tone: 'moss', name: 'DNAForge', line: '1st, Ray Caster track' },
+  { initial: 'S', tone: 'ochre', name: 'SayTap', line: 'live for Windows' },
+  { initial: 'F', tone: 'lilac', name: 'Fly Brain hackathon', line: '3rd, with robot dogs' },
   { initial: 'T', tone: 'clay', name: 'Tokyo', line: 'presented at IYRC' },
   { initial: 'B', tone: 'ochre', name: 'BPA', line: '1st at Nationals' },
   { initial: 'N', tone: 'sky', name: 'NASA Space Apps', line: 'People’s Choice ’24' },

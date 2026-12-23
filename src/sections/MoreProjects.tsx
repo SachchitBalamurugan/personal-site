@@ -1,11 +1,83 @@
 import { useState, type CSSProperties } from 'react'
-import { projects, type Project } from '../data/projects'
+import { projects, recentRepos, type Project } from '../data/projects'
 import { profile } from '../data/profile'
 import { ExtLink, SectionHead, Wave } from '../components/ui'
 import { VideoModal } from '../components/VideoModal'
 
+/** Spike strength per electrode in the VirtualDish drawing. */
+const DISH = Array.from({ length: 64 }, (_, k) => {
+  const d = Math.hypot((k % 8) - 5, Math.floor(k / 8) - 2.5)
+  return Math.max(0.1, 1 - d / 4.5)
+})
+
 function Mini({ kind }: { kind: Project['mini'] }) {
   switch (kind) {
+    case 'dish':
+      return (
+        <div className="mini mini-dish">
+          <p className="mini-label">64 electrodes · live spikes</p>
+          <div className="dish-grid" aria-hidden="true">
+            {DISH.map((v, k) => (
+              <i key={k} style={{ '--v': v } as CSSProperties} />
+            ))}
+          </div>
+        </div>
+      )
+    case 'dogs':
+      return (
+        <div className="mini mini-dogs">
+          <svg viewBox="0 0 280 130" aria-hidden="true">
+            <path className="wall" d="M4 4H276V126H4ZM96 4V48M96 78V126M186 4V34M186 64V126M96 78H136" />
+            <path className="route" d="M30 104V62H140V48H232V88" />
+            <path className="route route-b" d="M52 24H72V62" />
+            <circle className="fire" cx="232" cy="96" r="13" />
+            <circle className="dog" cx="140" cy="55" r="7" />
+            <circle className="dog" cx="72" cy="46" r="7" />
+          </svg>
+          <div className="mini-foot">
+            <span>2 dogs, 1 shared map</span>
+            <b>Fire found</b>
+          </div>
+        </div>
+      )
+    case 'baton':
+      return (
+        <div className="mini mini-code">
+          <pre>
+            <span className="s">claude</span> fix the retry logic{'\n'}
+            {'  '}Edit payment.ts <span className="n">+38</span>
+            {'\n'}
+            {'  '}usage limit reached{'\n'}
+            <span className="k">baton</span> handing off to codex{'\n'}
+            <span className="k">codex</span> got it, picking up at line 41
+          </pre>
+          <p className="out">
+            &gt; 46 tests passed<span className="caret" aria-hidden="true" />
+          </p>
+        </div>
+      )
+    case 'tanuki':
+      return (
+        <div className="mini mini-photo">
+          <img src="/work/tanuki.webp" alt="The tanuki holding up signs: working, needs you, done, napping" width={1540} height={450} loading="lazy" />
+        </div>
+      )
+    case 'shorts':
+      return (
+        <div className="mini mini-shorts">
+          <div className="phone" aria-hidden="true">
+            <span className="doors" />
+            <b>
+              don’t <em>miss</em> it
+            </b>
+          </div>
+          <div>
+            <p className="mini-label">Voiceover</p>
+            <Wave />
+            <p className="mini-say">Doors shut on “miss.”</p>
+          </div>
+        </div>
+      )
     case 'orbit':
       return (
         <div className="mini mini-orbit">
@@ -150,7 +222,7 @@ function ProjectCard({ p, i }: { p: Project; i: number }) {
           </button>
           {p.live && (
             <ExtLink href={p.live} className="btn btn-ring btn-sm">
-              Live
+              {p.liveLabel ?? 'Live'}
             </ExtLink>
           )}
           {p.repo && (
@@ -166,9 +238,6 @@ function ProjectCard({ p, i }: { p: Project; i: number }) {
   )
 }
 
-/** A made-up but steady-looking contribution grid for the GitHub card. */
-const LEVELS = Array.from({ length: 7 * 9 }, (_, k) => [0, 1, 2, 3, 1, 2, 4, 2, 3, 1][(k * 7 + (k % 5) * 3) % 10])
-
 export default function MoreProjects() {
   return (
     <section id="projects" className="section section-wide">
@@ -180,14 +249,18 @@ export default function MoreProjects() {
         <a className="proj proj-github tint-paper reveal" href={profile.links.github} target="_blank" rel="noreferrer">
           <div className="proj-visual">
             <span className="grain" />
-            <div className="mini mini-gh" aria-hidden="true">
-              {LEVELS.map((lvl, k) => (
-                <i key={k} className={`l${lvl}`} />
+            <div className="mini mini-gh">
+              <p className="mini-label">Recent public repos</p>
+              {recentRepos.map((r) => (
+                <p key={r.name} className="gh-row">
+                  <b>{r.name}</b>
+                  <span>{r.lang}</span>
+                </p>
               ))}
             </div>
           </div>
           <div className="proj-body">
-            <p className="proj-meta">06 · and more</p>
+            <p className="proj-meta">{projects.length + 1} · and more</p>
             <h3>Everything else is on GitHub</h3>
             <p className="proj-tagline">Hackathon builds, research code, and the half-finished stuff too.</p>
             <span className="btn btn-dark btn-sm">

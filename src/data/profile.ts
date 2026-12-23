@@ -11,14 +11,15 @@ export const profile = {
     resume: '/resume.pdf',
   },
   stats: [
-    { value: '130K+', label: 'FschoolAI users' },
+    { value: '130K+', label: 'users on Kortex, our last product' },
     { value: '2', label: 'peer-reviewed papers' },
     { value: '5M+', label: 'press reach' },
     { value: '1 / 514', label: 'class rank' },
   ],
   currently: [
     'Building FschoolAI as Co-Founder & CTO',
-    'Studying bioengineering at Berkeley',
+    'Building SayTap, voice control for Windows',
+    'Researching tissue regeneration in the Messersmith Lab at Berkeley',
     'Building AI infrastructure at State Farm',
     'Shipping a hackathon project roughly every other week',
   ],
@@ -60,6 +61,10 @@ export const publications: Publication[] = [
 ]
 
 export const ongoingResearch = [
+  {
+    org: 'Messersmith Lab, UC Berkeley',
+    what: 'Which genes and pathways switch on when a drug makes tissue regenerate, from transcriptome data.',
+  },
   {
     org: 'Southern Methodist University',
     what: 'Quantum chemistry on 2,4,6-triaminopyrimidine (TAP) as a possible RNA ancestor under primordial-Earth UV, plus molecular docking of malathion against human acetylcholinesterase. I proposed a two-step inhibition mechanism.',
@@ -181,7 +186,16 @@ export const experience: Job[] = [
     role: 'Co-Founder & CTO',
     org: 'FschoolAI',
     when: 'Jul 2026 – now',
-    points: ['Built the whole stack (app, RAG pipeline, voice tutor, Chrome extension)', '130K+ users, 90+ schools, interviewed for PearX'],
+    points: ['Built the whole stack (app, RAG pipeline, voice tutor, Chrome extension)', '600+ beta testers across 90+ schools', 'Our previous product, Kortex, reached 130K+ users', 'Interviewed with PearX and Y Combinator'],
+  },
+  {
+    role: 'Research Assistant',
+    org: 'Messersmith Lab, UC Berkeley Bioengineering',
+    when: 'Oct 2026 – now',
+    points: [
+      'Leading a computational project on drug-induced tissue regeneration',
+      'Finding differentially expressed genes and pathways in transcriptome data',
+    ],
   },
   {
     role: 'Software / Data Infrastructure Engineer Intern, Fall 2026',
@@ -211,6 +225,15 @@ export const experience: Job[] = [
       'Selected from 9,000+ applicants (2% acceptance rate)',
       'Built AWS infrastructure with OpenTofu and Python for the SpaceX team, automating secure token access and AI-powered merge request notifications',
       'Contributed to a hackathon project building an AI-driven employee dictionary for rapid term search',
+    ],
+  },
+  {
+    role: 'Independent AI cancer research',
+    org: 'Self-directed',
+    when: 'May 2023 – now',
+    points: [
+      'Trained CNNs on TCGA transcriptome and public MRI data to catch cancer early',
+      'Found two novel biomarkers across 7 cancer types; published in the IYRC journal',
     ],
   },
   {
@@ -274,6 +297,11 @@ export const awards: { title: string; detail: string; tag: string }[] = [
     title: 'Y Combinator Haunted Hacks, 1st Place',
     detail:
       'Oct 2026 · Built ActorRelay: equipment agents with persistent memory that predict effects, vote with evidence, and negotiate a better target before a plant change. 2 plants, 10 equipment agents, a 5-second operator veto.',
+  },
+  {
+    tag: 'Hackathon',
+    title: 'Fly Brain & Tiny Machines, 3rd Place',
+    detail: '2026 · Two robot dogs that see like a fly and map a burning building',
   },
   { tag: 'NASA', title: 'NASA Space Apps', detail: 'Global People’s Choice 2024 · Global Nominee 2024 & 2025' },
   { tag: 'Research', title: 'IYRC Tokyo', detail: '1 of 27 students worldwide to present' },

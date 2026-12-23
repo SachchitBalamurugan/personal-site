@@ -25,7 +25,7 @@ export default function About() {
           </p>
           <p className="reveal">
             That’s still how I work. I find a problem that matters to a real person, build the smallest thing that actually
-            helps, and ship it. Sometimes it’s a startup with 130K users. Sometimes it’s a hackathon app that runs offline in
+            helps, and ship it. Sometimes it’s an AI tutor for 90+ schools. Sometimes it’s a hackathon app that runs offline in
             a village with no internet. Sometimes it’s a programming language where <code>yap</code> means print.
           </p>
           <ul className="currently reveal" aria-label="Right now">
